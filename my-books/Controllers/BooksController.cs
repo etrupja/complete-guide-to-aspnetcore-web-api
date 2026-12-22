@@ -1,13 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using my_books.Data.Services;
 using my_books.Data.ViewModels;
 using my_books.Data.ViewModels.Authentication;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace my_books.Controllers
 {
@@ -35,6 +33,20 @@ namespace my_books.Controllers
         {
             var book = _booksService.GetBookById(id);
             return Ok(book);
+        }
+
+        [HttpGet("search-books")]
+        [ProducesResponseType(typeof(List<my_books.Data.Models.Book>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+        public IActionResult SearchBooks(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return BadRequest("Please enter a book title.");
+            }
+
+            var books = _booksService.SearchBooks(title);
+            return Ok(books);
         }
 
         [HttpPost("add-book-with-authors")]
