@@ -14,6 +14,7 @@ namespace my_books.Controllers
     public class BooksController : ControllerBase
     {
         public BooksService _booksService;
+
         public BooksController(BooksService booksService)
         {
             _booksService = booksService;
@@ -35,6 +36,7 @@ namespace my_books.Controllers
             return Ok(book);
         }
 
+        [Authorize(Roles = UserRoles.Author)]
         [HttpGet("search-books")]
         [ProducesResponseType(typeof(List<my_books.Data.Models.Book>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
@@ -50,14 +52,14 @@ namespace my_books.Controllers
         }
 
         [HttpPost("add-book-with-authors")]
-        public IActionResult AddBook([FromBody]BookVM book)
+        public IActionResult AddBook([FromBody] BookVM book)
         {
             _booksService.AddBookWithAuthors(book);
             return Ok();
         }
 
         [HttpPut("update-book-by-id/{id}")]
-        public IActionResult UpdateBookById(int id, [FromBody]BookVM book)
+        public IActionResult UpdateBookById(int id, [FromBody] BookVM book)
         {
             var updatedBook = _booksService.UpdateBookById(id, book);
             return Ok(updatedBook);
