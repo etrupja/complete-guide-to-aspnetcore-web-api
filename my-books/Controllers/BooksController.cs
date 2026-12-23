@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using my_books.Data.Services;
@@ -40,6 +39,8 @@ namespace my_books.Controllers
         [HttpGet("search-books")]
         [ProducesResponseType(typeof(List<my_books.Data.Models.Book>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public IActionResult SearchBooks(string title)
         {
             if (string.IsNullOrWhiteSpace(title))
