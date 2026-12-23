@@ -4,10 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using my_books.Data.Services;
 using my_books.Data.ViewModels;
 using my_books.Data.ViewModels.Authentication;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace my_books.Controllers
 {
@@ -16,6 +13,7 @@ namespace my_books.Controllers
     public class BooksController : ControllerBase
     {
         public BooksService _booksService;
+
         public BooksController(BooksService booksService)
         {
             _booksService = booksService;
@@ -37,15 +35,32 @@ namespace my_books.Controllers
             return Ok(book);
         }
 
+        [Authorize(Roles = UserRoles.Author)]
+        [HttpGet("search-books")]
+        [ProducesResponseType(typeof(List<my_books.Data.Models.Book>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public IActionResult SearchBooks(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return BadRequest("Please enter a book title.");
+            }
+
+            var books = _booksService.SearchBooks(title);
+            return Ok(books);
+        }
+
         [HttpPost("add-book-with-authors")]
-        public IActionResult AddBook([FromBody]BookVM book)
+        public IActionResult AddBook([FromBody] BookVM book)
         {
             _booksService.AddBookWithAuthors(book);
             return Ok();
         }
 
         [HttpPut("update-book-by-id/{id}")]
-        public IActionResult UpdateBookById(int id, [FromBody]BookVM book)
+        public IActionResult UpdateBookById(int id, [FromBody] BookVM book)
         {
             var updatedBook = _booksService.UpdateBookById(id, book);
             return Ok(updatedBook);
