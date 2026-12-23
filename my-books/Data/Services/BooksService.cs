@@ -45,8 +45,22 @@ namespace my_books.Data.Services
             }
         }
     
-        public List<Book> GetAllBooks() => _context.Books.ToList();
-        public BookWithAuthorsVM GetBookById(int bookId) 
+public List<Book> GetAllBooks(string title = null)
+{
+    var books = _context.Books.ToList();
+
+    if (!string.IsNullOrWhiteSpace(title))
+    {
+        books = books
+            .Where(b => !string.IsNullOrEmpty(b.Title) &&
+                        b.Title.Contains(
+                            title,
+                            StringComparison.CurrentCultureIgnoreCase))
+            .ToList();
+    }
+
+    return books;
+}        public BookWithAuthorsVM GetBookById(int bookId) 
         {
             var _bookWithAuthors = _context.Books.Where(n => n.Id == bookId).Select(book => new BookWithAuthorsVM()
             {

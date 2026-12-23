@@ -21,13 +21,13 @@ namespace my_books.Controllers
             _booksService = booksService;
         }
 
-        [Authorize(Roles = UserRoles.Author)]
-        [HttpGet("get-all-books")]
-        public IActionResult GetAllBooks()
-        {
-            var allBooks = _booksService.GetAllBooks();
-            return Ok(allBooks);
-        }
+      [Authorize(Roles = UserRoles.Author)]
+[HttpGet("get-all-books")]
+public IActionResult GetAllBooks([FromQuery] string title)
+{
+    var allBooks = _booksService.GetAllBooks(title);
+    return Ok(allBooks);
+}
 
         [Authorize(Roles = UserRoles.Admin)]
         [HttpGet("get-book-by-id/{id}")]
