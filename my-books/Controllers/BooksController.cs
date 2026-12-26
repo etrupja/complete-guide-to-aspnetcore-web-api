@@ -23,9 +23,9 @@ namespace my_books.Controllers
 
         [Authorize(Roles = UserRoles.Author)]
         [HttpGet("get-all-books")]
-        public IActionResult GetAllBooks()
+        public IActionResult GetAllBooks([FromQuery] string title = null)
         {
-            var allBooks = _booksService.GetAllBooks();
+            var allBooks = _booksService.GetAllBooks(title);
             return Ok(allBooks);
         }
 
