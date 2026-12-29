@@ -29,6 +29,14 @@ namespace my_books.Controllers
             return Ok(allBooks);
         }
 
+        [Authorize(Roles = UserRoles.Author)]
+        [HttpGet("search-books")]
+        public IActionResult SearchBooks([FromQuery] string search)
+        {
+          var books = _booksService.SearchBooksByTitle(search);
+          return Ok(books);
+        }
+
         [Authorize(Roles = UserRoles.Admin)]
         [HttpGet("get-book-by-id/{id}")]
         public IActionResult GetBookById(int id)

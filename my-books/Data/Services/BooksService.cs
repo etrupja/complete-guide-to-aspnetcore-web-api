@@ -46,6 +46,16 @@ namespace my_books.Data.Services
         }
     
         public List<Book> GetAllBooks() => _context.Books.ToList();
+        public List<Book> SearchBooksByTitle(string search)
+        {
+            if (string.IsNullOrWhiteSpace(search))
+                {
+                    return _context.Books.ToList();
+            }
+            return _context.Books
+            .Where(book => book.Title.Contains(search))
+            .ToList();
+        }
         public BookWithAuthorsVM GetBookById(int bookId) 
         {
             var _bookWithAuthors = _context.Books.Where(n => n.Id == bookId).Select(book => new BookWithAuthorsVM()
