@@ -8,3 +8,10 @@
 *.suo
 /my-books-tests/bin/Debug/netcoreapp3.1
 /my-books-tests/obj
+
+# Generated .NET files
+**/bin/
+**/obj/
+
+# Application logs
+my-books/Logs/*.txt

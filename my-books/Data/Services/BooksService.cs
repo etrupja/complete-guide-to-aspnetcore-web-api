@@ -1,4 +1,4 @@
-﻿using my_books.Data.Models;
+using my_books.Data.Models;
 using my_books.Data.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -44,9 +44,9 @@ namespace my_books.Data.Services
                 _context.SaveChanges();
             }
         }
-    
+
         public List<Book> GetAllBooks() => _context.Books.ToList();
-        public BookWithAuthorsVM GetBookById(int bookId) 
+        public BookWithAuthorsVM GetBookById(int bookId)
         {
             var _bookWithAuthors = _context.Books.Where(n => n.Id == bookId).Select(book => new BookWithAuthorsVM()
             {
@@ -87,6 +87,48 @@ namespace my_books.Data.Services
         {
             var _book = _context.Books.FirstOrDefault(n => n.Id == bookId);
             if(_book != null)
+            {
+                _context.Books.Remove(_book);
+                _context.SaveChanges();
+            }
+        }
+
+// Returns all books whose titles contain the search text.
+
+        public List<Book> SearchBooksByTitle(string title)
+        {
+            return _context.Books
+                .Where(n => n.Title.Contains(title))
+                .ToList();
+        }
+
+// Finds and updates a book using its current exact title.
+        public Book UpdateBookByTitle(string title, BookVM book)
+        {
+            var _book = _context.Books.FirstOrDefault(n => n.Title == title);
+
+            if (_book != null)
+            {
+                _book.Title = book.Title;
+                _book.Description = book.Description;
+                _book.IsRead = book.IsRead;
+                _book.DateRead = book.IsRead ? book.DateRead.Value : null;
+                _book.Rate = book.IsRead ? book.Rate.Value : null;
+                _book.Genre = book.Genre;
+                _book.CoverUrl = book.CoverUrl;
+
+                _context.SaveChanges();
+            }
+
+            return _book;
+        }
+
+// Finds and deletes a book using its exact title.
+        public void DeleteBookByTitle(string title)
+        {
+            var _book = _context.Books.FirstOrDefault(n => n.Title == title);
+
+            if (_book != null)
             {
                 _context.Books.Remove(_book);
                 _context.SaveChanges();
