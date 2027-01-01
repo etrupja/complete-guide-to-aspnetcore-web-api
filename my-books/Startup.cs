@@ -93,6 +93,7 @@ namespace my_books
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "my_books", Version = "v1" });
+                c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First()); // skip duplicate routes
             });
         }
 

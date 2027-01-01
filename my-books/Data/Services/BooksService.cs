@@ -92,5 +92,18 @@ namespace my_books.Data.Services
                 _context.SaveChanges();
             }
         }
+
+        public Book GetSurpriseBook(string genre)
+        {
+            var books = _context.Books.Where(b => !b.IsRead).ToList();
+
+            if (!string.IsNullOrEmpty(genre))
+                books = books.Where(b => b.Genre == genre).ToList();
+
+            if (books.Count == 0) return null;
+
+            return books[new System.Random().Next(books.Count)];
+        }
+
     }
 }

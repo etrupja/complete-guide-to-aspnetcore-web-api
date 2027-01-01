@@ -57,5 +57,14 @@ namespace my_books.Controllers
             _booksService.DeleteBookById(id);
             return Ok();
         }
+
+        [HttpGet("surprise-me")]
+        public IActionResult SurpriseMe(string genre)
+        {
+            var book = _booksService.GetSurpriseBook(genre);
+            if (book == null) return NotFound();
+            return Ok(book);
+        }
+
     }
 }
