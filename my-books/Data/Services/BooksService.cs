@@ -1,4 +1,5 @@
-﻿using my_books.Data.Models;
+﻿
+using my_books.Data.Models;
 using my_books.Data.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -44,9 +45,17 @@ namespace my_books.Data.Services
                 _context.SaveChanges();
             }
         }
-    
+
         public List<Book> GetAllBooks() => _context.Books.ToList();
-        public BookWithAuthorsVM GetBookById(int bookId) 
+
+        public List<Book> SearchBooksByTitle(string title)
+        {
+            return _context.Books
+                .Where(n => n.Title.ToLower().Contains(title.ToLower()))
+                .ToList();
+        }
+
+        public BookWithAuthorsVM GetBookById(int bookId)
         {
             var _bookWithAuthors = _context.Books.Where(n => n.Id == bookId).Select(book => new BookWithAuthorsVM()
             {
