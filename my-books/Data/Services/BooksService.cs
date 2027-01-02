@@ -45,7 +45,17 @@ namespace my_books.Data.Services
             }
         }
     
-        public List<Book> GetAllBooks() => _context.Books.ToList();
+        public List<Book> GetAllBooks(bool? isRead = null)
+{
+    var books = _context.Books.AsQueryable();
+
+    if (isRead.HasValue)
+    {
+        books = books.Where(b => b.IsRead == isRead.Value);
+    }
+
+    return books.ToList();
+}
         public BookWithAuthorsVM GetBookById(int bookId) 
         {
             var _bookWithAuthors = _context.Books.Where(n => n.Id == bookId).Select(book => new BookWithAuthorsVM()
