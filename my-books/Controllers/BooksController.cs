@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using my_books.Data.Services;
@@ -27,6 +28,18 @@ namespace my_books.Controllers
         {
             var allBooks = _booksService.GetAllBooks();
             return Ok(allBooks);
+        }
+
+        [HttpGet("search-by-title")]
+        public IActionResult SearchBooksByTitle(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                return BadRequest("Title is required");
+            }
+
+            var books = _booksService.SearchBooksByTitle(title);
+            return Ok(books);
         }
 
         [Authorize(Roles = UserRoles.Admin)]
